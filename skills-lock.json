@@ -49,6 +49,13 @@
       "source": "obra/superpowers",
       "sourceType": "github"
     },
+    "ui-ux-pro-max": {
+      "commit": "81926e821c58e2fd2072db285ff21ae68c19d01f",
+      "computedHash": "7fdd2e6d0f3476049f7c9c83645e14ea7cc879babbd41c2348cd5be025644244",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
     "verification-before-completion": {
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
       "computedHash": "09b0e3a4689c1c38a3b8fc6ef57a1d4165aa33c0013d546dbde9dd348941a319",

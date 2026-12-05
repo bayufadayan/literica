@@ -32,7 +32,8 @@ export async function POST(req: Request) {
     const bytes = new Uint8Array(size);
     let position = 0;
     for (const chunk of chunks) { bytes.set(chunk, position); position += chunk.byteLength; }
-    const book = parseGoodreadsBook(new TextDecoder().decode(bytes));
+    const editionId = initial.match(/\/book\/show\/(\d+)/)?.[1];
+    const book = parseGoodreadsBook(new TextDecoder().decode(bytes), editionId);
     if (!book) return NextResponse.json({ error: 'Data edisi tidak ditemukan pada halaman Goodreads. Coba tautan edisi lain atau isi manual.' }, { status: 422 });
     return NextResponse.json({ book });
   } catch { return NextResponse.json({ error: 'Goodreads tidak dapat dihubungi atau membatasi akses. Coba lagi atau isi buku secara manual.' }, { status: 502 }); }

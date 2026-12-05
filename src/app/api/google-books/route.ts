@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-type Volume = { id: string; volumeInfo?: { title?: string; authors?: string[]; publisher?: string; publishedDate?: string; language?: string; infoLink?: string; imageLinks?: { thumbnail?: string; smallThumbnail?: string }; industryIdentifiers?: { type: string; identifier: string }[] } };
+type Volume = { id: string; volumeInfo?: { title?: string; authors?: string[]; publisher?: string; publishedDate?: string; description?: string; language?: string; infoLink?: string; imageLinks?: { thumbnail?: string; smallThumbnail?: string }; industryIdentifiers?: { type: string; identifier: string }[] } };
 
 export async function GET(req: Request) {
   const params = new URL(req.url).searchParams;
@@ -45,7 +45,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ warning, books: (data.items || []).map((item: Volume) => {
       const info = item.volumeInfo || {};
       const identifiers = info.industryIdentifiers || [];
-      return { key: item.id, source: 'google', title: info.title || '', author: (info.authors || []).join(', '), published: info.publishedDate?.slice(0, 4) || '', cover: (info.imageLinks?.thumbnail || info.imageLinks?.smallThumbnail || '').replace(/^http:/, 'https:'), editionPublisher: info.publisher || '', editionLanguage: info.language || '', editionIsbn: identifiers.find(x => isbn && x.identifier.replace(/[-\s]/g, '').toUpperCase() === isbn)?.identifier || identifiers.find(x => x.type === 'ISBN_13')?.identifier || identifiers.find(x => x.type === 'ISBN_10')?.identifier || '', googleLink: `https://books.google.com/books?id=${encodeURIComponent(item.id)}` };
+      return { key: item.id, source: 'google', title: info.title || '', author: (info.authors || []).join(', '), published: info.publishedDate?.slice(0, 4) || '', description: info.description || '', cover: (info.imageLinks?.thumbnail || info.imageLinks?.smallThumbnail || '').replace(/^http:/, 'https:'), editionPublisher: info.publisher || '', editionLanguage: info.language || '', editionIsbn: identifiers.find(x => isbn && x.identifier.replace(/[-\s]/g, '').toUpperCase() === isbn)?.identifier || identifiers.find(x => x.type === 'ISBN_13')?.identifier || identifiers.find(x => x.type === 'ISBN_10')?.identifier || '', googleLink: `https://books.google.com/books?id=${encodeURIComponent(item.id)}` };
     }) });
   } catch { return NextResponse.json({ error: 'Google Books tidak dapat dihubungi. Periksa koneksi lalu coba lagi.' }, { status: 502 }); }
 }
