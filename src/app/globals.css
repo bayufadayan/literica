@@ -175,3 +175,7 @@ body{background:var(--paper);color:var(--ink)}
 @keyframes skeleton-shimmer{100%{transform:translateX(100%)}}
 @media(max-width:700px){.skeleton-home .desk-heading{min-height:190px}.skeleton-count{width:44px;height:43px}.skeleton-reading{min-height:160px}.skeleton-cover{width:82px}.skeleton-history .section-head{margin-top:32px}.library-loading .page-heading .skeleton-button{width:100px}}
 @media(prefers-reduced-motion:reduce){.skeleton:after{animation:none}}
+
+.sync-status{position:fixed;z-index:12;right:20px;bottom:20px;display:flex;align-items:center;gap:9px;max-width:min(380px,calc(100vw - 32px));padding:11px 14px;border:1px solid #cbdcc9;border-radius:10px;background:#fff;color:#254c34;box-shadow:0 6px 24px #1e38261f;font-size:13px;font-weight:600;line-height:1.4}.sync-status-warning{border-color:#e1c895;background:#fffaf0;color:#6a4a16}.sync-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#588663}.sync-status-warning .sync-dot{background:#b27d25}.sync-dot.syncing{animation:sync-pulse 1.2s ease-in-out infinite}.sync-status button{flex:none;min-height:36px;margin:-7px -5px -7px 3px;padding:6px 8px;color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700}@keyframes sync-pulse{50%{opacity:.35}}
+@media(max-width:700px){.sync-status{right:16px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){.sync-dot.syncing{animation:none}}
