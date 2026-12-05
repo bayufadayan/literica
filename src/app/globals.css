@@ -135,3 +135,32 @@ body{overflow-x:clip}.topbar.is-scrolled{top:14px}.topbar.is-scrolled .topbar-in
 
 /* Choosing a source is the first step in adding a book. */
 .source-options{display:grid;gap:14px}.source-group{padding:16px;border:1px solid #d7deea;border-radius:12px;background:#fff}.source-group>strong{font-size:15px;color:#192850}.source-group>p{margin:4px 0 12px;color:#536074;font-size:13px}.source-option{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:46px;padding:10px 12px;border:1px solid #c6d0e1;border-radius:8px;background:#f7f9fc;color:#213a70;font-weight:700;text-align:left}.source-option+.source-option{margin-top:8px}.source-option:hover{background:#edf1fa;border-color:#8196c3}.source-option:focus-visible{outline:3px solid #526fc5;outline-offset:2px}.book-steps{flex-wrap:wrap}.book-steps span{white-space:nowrap}@media(max-width:450px){.book-steps{gap:5px}.book-steps span{font-size:11px}.book-steps span+span:before{width:10px;margin-right:2px}}
+
+/* Forest green preview */
+:root{--ink:#24342b;--muted:#53645a;--paper:#f2f3ed;--line:#d8e0d5;--green:#355e46;--dark:#234632;--sand:#e7eee4}
+body{background:var(--paper);color:var(--ink)}
+.reading-desk{background:#244a37}.desk-heading h1 em,.desk-number,.desk-number:before,.reading-empty>svg{color:#e7d18d}.reading-heading .count{background:#e7d18d;color:#203f30}.desk-heading p,.reading-heading p,.reading-empty p{color:#e2eee3}.reading-desk:after{background:#e7d18d}.reading-empty{border-color:#d4e3cf61;background:linear-gradient(115deg,#ffffff17,#ffffff08 65%,#e7d18d14)}.reading-empty:before{border-color:#e7d18db3;background:linear-gradient(155deg,#e7d18d20,transparent 60%);box-shadow:6px 6px 0 -2px #244a37,6px 6px 0 -1px #ffffff55}
+.brand b,.topbar.is-scrolled .brand b{color:#244632}.brand-monogram,.topbar.is-scrolled .brand-monogram{background:#315a41;color:#e7d18d}.brand-monogram:after{background:#e7d18d}.brand-dot{color:#9b7724}.top-nav button,.topbar.is-scrolled .top-nav button{color:#44564b}.top-nav button:hover,.topbar.is-scrolled .top-nav button:hover{background:#f0f5ef;color:#244632}.top-nav button.active,.top-nav button.active:hover,.topbar.is-scrolled .top-nav button.active,.topbar.is-scrolled .top-nav button.active:hover{background:#e8f0e5;color:#244632}.top-nav button.active svg,.topbar.is-scrolled .top-nav button.active svg{color:#967329}
+.primary,.topbar.is-scrolled .nav-add,.reading-action{background:linear-gradient(145deg,#507a5d,#264c36);border:1px solid #ffffffa8;color:#fff;box-shadow:inset 0 1px 2px #ffffffad,inset 0 -2px 3px #17342480,0 5px 14px #173b2740}.primary:hover,.topbar.is-scrolled .nav-add:hover,.reading-action:hover{background:linear-gradient(145deg,#5b8969,#315a40);color:#fff}
+.secondary{color:#315a40;border-color:#b7cbb7}.secondary:hover{background:#eef5eb}.page-heading h1,.collection-grid .book-info strong,.reading-title,.empty h3,.category-card strong{color:#244632}.text-button,.back,.inline-actions button,.collection-grid .book-info small{color:#326947}.count{background:#e2eddf;color:#315c3e}.cover,.cover-fallback{background:#dce9d9;color:#365d40}.category-icon,.session-marker{background:#e6f0e3;color:#497454}.detail-head{background:#e3eee0}.status{background:#dcebd8;color:#315f3e}.category-card:hover{border-color:#729a77;box-shadow:0 4px 0 #d8e9d6}.filters .searchbox,.filters select,.dialog input:not([type=checkbox]),.dialog textarea,.dialog select{border-color:#b9cbb9}.searchbox:focus-within,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#5c8966}
+.book-inside-cover{background:#315a41}.book-inside-cover:after{background:linear-gradient(90deg,transparent,#152f2142)}.book-inside-intro>svg{color:#e7d18d}.book-cover-stage>.cover,.book-inside-cover.has-cover .cover img{background:#e6eadf}.source-group>strong{color:#244632}.source-option{color:#315a40;background:#f5f9f3;border-color:#c7d8c4}.source-option:hover{background:#eaf3e7;border-color:#88aa89}.book-steps .current{color:#315f3e}.book-steps .current b{background:#355e46}
+@media(max-width:700px){.book-inside-cover:after{background:linear-gradient(transparent,#152f2135)}}
+
+/* Navigation uses an underline for the current page. */
+.top-nav,.topbar.is-scrolled .top-nav{align-self:stretch;align-items:stretch}
+.top-nav button,.topbar.is-scrolled .top-nav button{position:relative;border-radius:0}
+.top-nav button.active,.top-nav button.active:hover,.topbar.is-scrolled .top-nav button.active,.topbar.is-scrolled .top-nav button.active:hover{background:transparent;color:#244632;box-shadow:none}
+.top-nav button:after,.topbar.is-scrolled .top-nav button:after{content:'';display:block;position:absolute;left:8px;right:8px;bottom:0;width:auto;height:3px;background:#355e46;border-radius:3px 3px 0 0;clip-path:none;transform:none;opacity:0;transition:opacity .18s ease}
+.top-nav button.active:after,.topbar.is-scrolled .top-nav button.active:after{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.top-nav button:after{transition:none}}
+@media(max-width:850px){.top-nav button svg,.topbar.is-scrolled .top-nav button svg{display:block;flex:none;width:16px;height:16px}}
+@media(max-width:700px){.top-nav button,.topbar.is-scrolled .top-nav button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}}
+@media(max-width:380px){.top-nav button,.topbar.is-scrolled .top-nav button{gap:3px;font-size:10px}.top-nav button svg,.topbar.is-scrolled .top-nav button svg{width:14px;height:14px}}
+
+/* A ripple radiates from the reading count when the hero comes into view. */
+.desk-ripple{position:absolute;z-index:0;right:max(5vw,calc((100vw - 1200px)/2));top:0;width:340px;height:340px;pointer-events:none}
+.desk-ripple i{position:absolute;inset:0;border:1px solid rgba(232,244,226,.55);border-radius:50%;opacity:0;transform:scale(.22)}
+.desk-ripple.is-visible i{animation:reading-ripple 2.8s ease-out both}.desk-ripple.is-visible i:nth-child(2){animation-delay:.35s}.desk-ripple.is-visible i:nth-child(3){animation-delay:.7s}
+@keyframes reading-ripple{0%{opacity:0;transform:scale(.2)}12%{opacity:.48}100%{opacity:0;transform:scale(1.5)}}
+@media(max-width:700px){.desk-ripple{width:235px;height:235px;right:-24px;top:0}}
+@media(prefers-reduced-motion:reduce){.desk-ripple.is-visible i{animation:none}}
