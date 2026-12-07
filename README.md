@@ -21,6 +21,8 @@ Aplikasi pribadi untuk mencatat buku, sesi membaca, dan kategori. Dibuat dengan 
 
 Data bacaan dapat dilihat siapa pun yang memiliki akses ke aplikasi atau URL Apps Script. PIN membatasi perubahan, bukan pembacaan. `sessionStorage` menyimpan PIN dalam tab browser sampai sesi tab berakhir; jangan gunakan perangkat bersama untuk data sensitif. PIN ini adalah perlindungan sederhana, bukan sistem akun atau perlindungan terhadap percobaan PIN berulang.
 
+Untuk fitur beberapa timeline dalam satu kategori, perbarui `Code.gs` lalu deploy versi baru sesuai langkah 6. Timeline dan urutan lama tetap ditampilkan sebagai **Timeline utama**; tidak perlu membuat sheet baru. Buku tetap ada di koleksi jika timeline dihapus.
+
 ## 3. Jalankan aplikasi
 
 Butuh Node.js 20.9 atau lebih baru. Di PowerShell dalam folder Literica:

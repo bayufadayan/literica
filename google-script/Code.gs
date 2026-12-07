@@ -53,10 +53,44 @@ function doPost(e) {
     } else if (action === 'deleteCategory') {
       data.categories = data.categories.filter(x => x.id !== value.id);
       data.memberships = data.memberships.filter(x => x.categoryId !== value.id);
+    } else if (action === 'saveTimeline') {
+      const category = data.categories.find(x => x.id === value.categoryId);
+      const name = String(value.name || '').trim();
+      if (!category || !name) throw new Error('Kategori dan nama timeline wajib diisi.');
+      if (value.id === '__legacy__') {
+        if (!data.memberships.some(x => x.categoryId === category.id && !x.timelineId) && !(category.timelines || []).some(x => x.id === '__legacy__')) throw new Error('Timeline tidak ditemukan.');
+        category.legacyTimelineName = name;
+      } else {
+        const timelines = Array.isArray(category.timelines) ? category.timelines : [];
+        if (value.id && !timelines.some(x => x.id === value.id)) throw new Error('Timeline tidak ditemukan.');
+        const id = value.id || Utilities.getUuid();
+        category.timelines = value.id ? timelines.map(x => x.id === id ? { ...x, name } : x) : timelines.concat({ id, name });
+      }
+    } else if (action === 'deleteTimeline') {
+      const category = data.categories.find(x => x.id === value.categoryId);
+      if (!category || typeof value.timelineId !== 'string') throw new Error('Timeline tidak ditemukan.');
+      if (value.timelineId === '__legacy__') {
+        data.memberships = data.memberships.filter(x => x.categoryId !== category.id || x.timelineId);
+        category.timelines = (category.timelines || []).filter(x => x.id !== '__legacy__');
+        delete category.legacyTimelineName;
+      } else {
+        const timelines = Array.isArray(category.timelines) ? category.timelines : [];
+        if (!timelines.some(x => x.id === value.timelineId)) throw new Error('Timeline tidak ditemukan.');
+        category.timelines = timelines.filter(x => x.id !== value.timelineId);
+        data.memberships = data.memberships.filter(x => x.categoryId !== category.id || x.timelineId !== value.timelineId);
+      }
+    } else if (action === 'setTimelineBooks') {
+      const category = data.categories.find(x => x.id === value.categoryId);
+      const legacy = value.timelineId === '__legacy__';
+      if (!category || !Array.isArray(value.bookIds) || (!legacy && !(category.timelines || []).some(x => x.id === value.timelineId))) throw new Error('Timeline tidak ditemukan.');
+      if (legacy && !data.memberships.some(x => x.categoryId === category.id && !x.timelineId) && !(category.timelines || []).some(x => x.id === '__legacy__')) throw new Error('Timeline tidak ditemukan.');
+      if (legacy && !(category.timelines || []).some(x => x.id === '__legacy__')) category.timelines = (category.timelines || []).concat({ id: '__legacy__', name: category.legacyTimelineName || 'Timeline utama' });
+      const ids = value.bookIds.filter((id, index, all) => all.indexOf(id) === index && data.books.some(book => book.id === id));
+      data.memberships = data.memberships.filter(x => x.categoryId !== category.id || (legacy ? !!x.timelineId : x.timelineId !== value.timelineId)).concat(ids.map((bookId, order) => ({ id: Utilities.getUuid(), categoryId: category.id, ...(legacy ? {} : { timelineId: value.timelineId }), bookId, order })));
     } else if (action === 'setCategoryBooks') {
       if (!data.categories.some(x => x.id === value.categoryId) || !Array.isArray(value.bookIds)) throw new Error('Kategori tidak ditemukan.');
       const ids = value.bookIds.filter((id, index, all) => all.indexOf(id) === index && data.books.some(book => book.id === id));
-      data.memberships = data.memberships.filter(x => x.categoryId !== value.categoryId).concat(ids.map((bookId, order) => ({ id: Utilities.getUuid(), categoryId: value.categoryId, bookId, order })));
+      data.memberships = data.memberships.filter(x => x.categoryId !== value.categoryId || !!x.timelineId).concat(ids.map((bookId, order) => ({ id: Utilities.getUuid(), categoryId: value.categoryId, bookId, order })));
     } else throw new Error('Aksi tidak dikenal.');
     writeAll(data);
     return response({ ok: true, data: data });
